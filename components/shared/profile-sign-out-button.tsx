@@ -20,8 +20,12 @@ export const ProfileSignOutButton = ({ className, buttonVariantProfileSignOut='o
 
     const onClickSignOut = async () => {
             //setButtonSignOutLoading(true);
+            const callbackUrl = process.env.NEXTAUTH_URL;
+            if (!callbackUrl) {
+                console.warn('NEXT_PUBLIC_AUTH_CALLBACK_URL is missing, using default');
+            }
             await signOut({
-                callbackUrl: `${process.env.NEXT_PUBLIC_DOMAIN_HOST}`,
+                callbackUrl: callbackUrl || '/'
             });
             //setButtonSignOutLoading(false);
             toast.success(`Вы успешно вышли из профиля пользователя ${session?.user?.name}`, { icon: '✅', duration: 5000 });
