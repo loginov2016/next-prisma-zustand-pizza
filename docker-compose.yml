@@ -1,8 +1,8 @@
 services:
   # Frontend
   frontend:
-    container_name: super-pizza-inetshop-prod
-    image: loginovav/super-pizza-inetshop-prod
+    container_name: inetshop-super-pizza-production
+    image: loginovav/inetshop-super-pizza-production
     restart: always
     ports:
       - "3000:3000"

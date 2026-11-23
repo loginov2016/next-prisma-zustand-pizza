@@ -1,4 +1,4 @@
-FROM node:20.19.0-alpine
+FROM node:22-alpine
 
 # Установим bash, чтобы выполнять необходимые скрипты
 RUN apk add --no-cache bash
@@ -9,11 +9,14 @@ WORKDIR /frontend
 # Открываем порт 3000
 EXPOSE 3000
 
-# Копируем весь исходный код
-COPY . .
+# Копируем package.json и package-lock.json
+COPY package*.json ./
 
 # Устанавливаем зависимости
 RUN npm install
+
+# Копируем весь исходный код
+COPY . .
 
 # Генерируем Prisma клиент
 RUN npx prisma generate
