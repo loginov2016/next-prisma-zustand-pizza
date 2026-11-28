@@ -14,7 +14,7 @@ export const sendEmail = async ( to: string, subject: string, template: React.Re
     });
 
     if (error) {
-        throw error;
+        return error;
     }
 
     return data;

@@ -17,8 +17,6 @@ services:
       DATABASE_PASSWORD: admin
       DATABASE_PORT: 5432
     networks: [ "postgres_db-network" ]
-    links:
-      - postgres:postgres_db
   # PostgreSQL
   postgres:
     container_name: postgres_db
@@ -45,8 +43,6 @@ services:
     environment:
       ADMINER_DEFAULT_SERVER: postgres_db
     networks: [ "postgres_db-network" ]
-    links:
-      - postgres:postgres_db
 networks:
   postgres_db-network:
     name: postgres_db-network

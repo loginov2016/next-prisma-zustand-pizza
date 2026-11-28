@@ -27,25 +27,26 @@ export const RegisterForm: React.FC<IRegisterFormProps> = ({ onClose }) => {
     });
 
     const onSubmit = async (data: TRegisterFormSchema) => {
-    try {
-      await registerUser({
-        email: data.email,
-        fullName: data.fullName,
-        password: data.password,
-      });
+      try {
+        await registerUser({
+          email: data.email,
+          fullName: data.fullName,
+          password: data.password,
+        });
 
-      toast.success('Регистрация успешна 📝. Подтвердите свою почту', {
-        icon: '✅',
-      });
+        toast.success('Регистрация успешна 📝. Подтвердите свою почту', {
+          icon: '✅',
+        });
 
-      onClose?.();
-    } catch (error) {
-      console.log('[Register Form Page onSubmit] Error', error);
-      return toast.error('Такой E-Mail или пароль уже существует', {
-        icon: '❌',
-      });
-    }
-  };
+        onClose?.();
+      } catch (error) {
+        console.log('[Register Form Page onSubmit] Error', error);
+        toast.error('Такой E-Mail или пароль уже существует', {
+          icon: '❌',
+        });
+        throw error;
+      }
+    };
 
 
     return (

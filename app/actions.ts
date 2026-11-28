@@ -282,6 +282,6 @@ export async function registerUser(body: Prisma.UserCreateInput) {
 
     } catch (error) {
         console.error('[Register user] Server Error', error);
-        throw new Error('[Register user] Server Error');
+        throw error
     }
 }

@@ -6,7 +6,7 @@ until nc -z -v -w30 postgres_db 5432; do
   sleep 1
 done
 
-# Когда база данных доступна, выполняем миграции
+# Когда база данных доступна, выполняем пуш схемы призмы
 echo "Database is up, running prisma db push"
 npx prisma db push
 

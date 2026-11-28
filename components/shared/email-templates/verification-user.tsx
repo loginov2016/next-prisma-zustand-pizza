@@ -4,9 +4,9 @@ export interface IVerificationCodeProps {
   code: string;
 }
 
-// https://super-pizza-psi.vercel.app
+
 export function VerificationUser({ code }: IVerificationCodeProps) {
-  const DOMAIN_HOST = process.env.NEXT_PUBLIC_DOMAIN_HOST || 'https://super-pizza-psi.vercel.app';
+  const DOMAIN_HOST = process.env.NEXT_PUBLIC_DOMAIN_HOST;
   return (
     <div>
         <p>Код подтверждения: <h2>{code}</h2></p>

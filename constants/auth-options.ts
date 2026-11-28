@@ -119,7 +119,8 @@ export const authOptions: NextAuthOptions = {
         return true;
       } catch (error) {
         console.error(error);
-        return false
+        throw error;
+        //return false
       }
     },
     async jwt({ token }) {
