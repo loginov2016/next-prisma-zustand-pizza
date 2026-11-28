@@ -37,7 +37,7 @@ export async function GET(req: NextRequest) {
 
         const host = req.headers.get('x-forwarded-host') ?? req.headers.get('host') ?? process.env.NEXT_PUBLIC_DOMAIN_HOST;
         const proto = req.headers.get('x-forwarded-proto') ?? 'https';
-        const baseUrl = process.env.PUBLIC_URL ?? `${proto}://${host}`;
+        const baseUrl = process.env.NEXT_PUBLIC_DOMAIN_HOST ?? `${proto}://${host}`;
 
         return NextResponse.redirect(new URL('/?verified', baseUrl));
         
