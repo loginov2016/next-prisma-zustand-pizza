@@ -49,3 +49,4 @@ export { InfoBlock                                                 } from './inf
 export { ProfileForm                                               } from './profile-form';
 export { ProfileFormDeleteUser                                     } from './profile-form-delete-user';
 export { Stories                                                   } from './stories';
+//export { PaymentStatusPage                                         } from './payment-status';

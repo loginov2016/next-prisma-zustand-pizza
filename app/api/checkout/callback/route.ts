@@ -12,10 +12,10 @@ export async function POST(req: NextRequest) {
         const data = (await req.json()) as IPaymentCallbackData;
 
         if (!data) {
-            return NextResponse.json({ error: 'Data not found' }, { status: 404 });
+            return NextResponse.json({ error: 'Yookassa data not found' }, { status: 404 });
         }
 
-        console.log('[REQUEST POST DATA]: ', data);
+        console.log('[YOOKASSA REQUEST POST DATA]: ', data);
 
         const order = await prisma.order.findFirst(
             {
@@ -25,7 +25,7 @@ export async function POST(req: NextRequest) {
             }
         );
 
-        //console.log('[CHECKOUT CALLBACK POST] Order: ', order);
+        //console.log('[CHECKOUT CALLBACK POST] Order: ', order); parse
 
         if (!order) {
             return NextResponse.json({ error: 'Order not found' }, { status: 404 });

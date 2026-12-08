@@ -101,7 +101,7 @@ export async function createOrder(data: TCheckoutFormSchema ) {
             description: 'Оплата Заказ #' + order.id,
         });
 
-        console.log('PAYMENT DATA: ', paymentData);
+        //console.log('PAYMENT DATA: ', paymentData);
 
         if (!paymentData) {
             throw new Error('Payment data not found');
@@ -122,7 +122,7 @@ export async function createOrder(data: TCheckoutFormSchema ) {
 
         const paymentUrl = paymentData.confirmation.confirmation_url;
         
-        console.log({paymentUrl});
+        //console.log({paymentUrl});
 
         const sendEmailForPayment = await sendEmail(data.email, 'Super Pizza / Оплатите заказ #' + order.id, PendingPaymentForOrder({ 
             orderId: order.id, 
@@ -151,21 +151,18 @@ export async function getUserOrder(orderId: string | undefined) {
         if (!orderId) {
             throw new Error('Order ID not found');
         }
-        // По id заказа находим сам заказ 
-        const order = await prisma.order.findFirst({
+        // По id заказа находим сам заказ. findFirst заменил на findUnique. 
+        const order = await prisma.order.findUnique({
             where: {
                 id: Number(orderId)
             },
         });
-        // Если заказа нет, возвращаем ошибку
-        if (!order) {
-            throw new Error('Order not found');
-        }
-        // Если заказ существует, то возвращаем его
-        return order;
+
+        // Вернёт заказ или null
+        return order; 
     } catch (error) {
         console.error('[Get User Order] Server Error', error);
-        throw new Error('[Get User Order] Server Error');
+        throw error;
     }
 }
 
